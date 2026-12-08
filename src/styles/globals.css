@@ -198,7 +198,7 @@ section.fiche-section {
 section.fiche-section + section.fiche-section {
   border-top: 3px dashed var(--ciel);
 }
-.fiche-section h3 {
+.fiche-section h2 {
   font-size: 1.35rem;
   color: var(--fraise-fonce);
   margin-bottom: 14px;

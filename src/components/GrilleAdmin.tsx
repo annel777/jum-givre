@@ -127,7 +127,9 @@ export function GrilleAdmin({
               <th scope="col">{d.fiche.gout}</th>
               <th scope="col">{d.fiche.taille}</th>
               <th scope="col">
-                <abbr title="Parfums en vitrine, en comptant les bacs">Bacs</abbr>
+                <abbr title="Parfums proposés : bacs comptés en vitrine, ou carte de l’enseigne">
+                  Parfums
+                </abbr>
               </th>
               <th scope="col">{d.fiche.prix}</th>
               <th scope="col">Euros</th>
@@ -214,7 +216,7 @@ export function GrilleAdmin({
 
                   <td>
                     <label className="sr-only" htmlFor={`bacs-${f.slug}`}>
-                      Parfums en vitrine chez {f.name}
+                      Parfums proposés chez {f.name}
                     </label>
                     <input
                       id={`bacs-${f.slug}`}

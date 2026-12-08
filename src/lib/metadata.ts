@@ -50,7 +50,8 @@ export function metadonnees({
       alternateLocale: locale === 'fr' ? 'en_GB' : 'fr_FR',
     },
     twitter: {
-      card: 'summary',
+      // Une grande carte, maintenant que chaque page porte une vignette 1200×630.
+      card: 'summary_large_image',
       title: titreComplet,
       description: resume,
     },

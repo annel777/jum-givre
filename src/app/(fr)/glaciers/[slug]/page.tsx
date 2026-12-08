@@ -22,12 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     page: 'fiche',
     slug,
     titre: glacier.name,
-    description: t('fr').fiche.description(
-      glacier.name,
-      glacier.area['fr'],
-      glacier.city,
-      glacier.status === 'teste',
-    ),
+    description: t('fr').fiche.description(glacier),
   });
 }
 

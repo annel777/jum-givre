@@ -1,5 +1,5 @@
 import { BONUS_KEYS } from './types';
-import type { BonusKey, Locale, Niveau, Size, Unite, Welcome } from './types';
+import type { BonusKey, Glacier, Locale, Niveau, Size, Unite, Welcome } from './types';
 
 /**
  * « Cannes (Le Suquet) », mais « Juan-les-Pins » tout court quand le quartier
@@ -9,6 +9,104 @@ function lieuLisible(ville: string, quartier: string): string {
   const q = quartier.trim();
   return q && q !== ville.trim() ? `${ville} (${q})` : ville;
 }
+
+/** La limite au-delà de laquelle Google tronque la description d'un résultat. */
+const DESCRIPTION_MAX = 155;
+
+/**
+ * La description d'une fiche, assemblée à partir des seules choses qu'elle
+ * contient vraiment.
+ *
+ * Le gabarit d'avant annonçait sur toutes les fiches « notre note sur le goût,
+ * la taille des boules, le prix d'une boule, les parfums goûtés et le topping
+ * qu'on a adoré », y compris sur les huit fiches encore vides. C'est le texte
+ * que Google affiche sous le lien : il promettait ce qui n'était pas là. Ici
+ * chaque morceau est conditionnel, et on s'arrête avant la troncature.
+ */
+function descriptionFiche(g: Glacier, locale: Locale): string {
+  const fr = locale === 'fr';
+  const lieu = lieuLisible(g.city, g.area[locale]);
+  const tete = fr ? `${g.name}, glacier à ${lieu}` : `${g.name}, ice cream shop in ${lieu}`;
+
+  if (g.status !== 'teste') {
+    // On n'annonce une rubrique que si la fiche la porte : la plupart des
+    // glaciers à tester n'ont ni horaires ni GPS.
+    const quoi = [fr ? 'son adresse' : 'its address'];
+    if (g.hours[locale].trim()) quoi.push(fr ? 'ses horaires' : 'its opening hours');
+    if (g.coords) quoi.push(fr ? 'sa place sur la carte du guide' : 'its place on the guide’s map');
+    const liste =
+      quoi.length > 1
+        ? `${quoi.slice(0, -1).join(', ')} ${fr ? 'et' : 'and'} ${quoi[quoi.length - 1]}`
+        : quoi[0];
+    return fr
+      ? `${tete} : pas encore goûté par les jumeaux. On y trouve déjà ${liste}.`
+      : `${tete}: not tasted yet by the twins. You will already find ${liste}.`;
+  }
+
+  const faits: string[] = [];
+  if (g.taste !== null) {
+    const n = fr ? g.taste.toString().replace('.', ',') : g.taste.toString();
+    faits.push(fr ? `noté ${n} sur 5 pour le goût` : `rated ${n} out of 5 for taste`);
+  }
+  if (g.price !== null) {
+    const unite = g.priceUnit ? ` ${fr ? UNITE_FR[g.priceUnit] : UNITE_EN[g.priceUnit]}` : '';
+    faits.push(`${prixLisible(g.price, locale)}${unite}`);
+  } else if (g.priceLevel !== null) {
+    // Faute d'euros relevés, l'étiquette reste une information de la fiche.
+    faits.push(fr ? `prix ${NIVEAU_FR[g.priceLevel]}` : `${NIVEAU_EN[g.priceLevel]} prices`);
+  }
+  if (g.flavourCount !== null) {
+    faits.push(
+      fr ? `${g.flavourCount} parfums proposés` : `${g.flavourCount} flavours on offer`,
+    );
+  }
+  if (g.flavours[locale].length > 0) {
+    const deux = g.flavours[locale].slice(0, 2).join(fr ? ' et ' : ' and ');
+    faits.push(fr ? `on a goûté ${deux}` : `we tried ${deux}`);
+  }
+  if (g.topping[locale].trim()) {
+    faits.push(`${fr ? 'topping' : 'topping'} : ${g.topping[locale]}`);
+  }
+
+  if (faits.length === 0) {
+    return fr
+      ? `${tete}, testé par les jumeaux.`
+      : `${tete}, tasted by the twins.`;
+  }
+
+  // On empile tant qu'on tient dans la limite, pour ne pas finir sur un mot coupé.
+  let texte = `${tete} : ${faits[0]}`;
+  if (!fr) texte = `${tete}: ${faits[0]}`;
+  for (const f of faits.slice(1)) {
+    if (texte.length + f.length + 3 > DESCRIPTION_MAX) break;
+    texte += `, ${f}`;
+  }
+  return `${texte}.`;
+}
+
+/** L'étiquette prix, dite dans une phrase. */
+const NIVEAU_FR: Record<Niveau, string> = {
+  'pas-cher': 'pas cher',
+  norme: 'dans la norme',
+  cher: 'élevé',
+};
+const NIVEAU_EN: Record<Niveau, string> = {
+  'pas-cher': 'cheap',
+  norme: 'average',
+  cher: 'high',
+};
+
+/** Ce qu'un prix achète, dit dans une phrase. */
+const UNITE_FR: Record<Unite, string> = {
+  boule: 'la boule',
+  pot: 'le pot',
+  cornet: 'le cornet',
+};
+const UNITE_EN: Record<Unite, string> = {
+  boule: 'a scoop',
+  pot: 'a cup',
+  cornet: 'a cone',
+};
 
 export const LOCALES: Locale[] = ['fr', 'en'];
 
@@ -88,7 +186,7 @@ type Dict = {
     dateInconnue: string;
     pasEncoreTeste: string;
     sur5: (n: number) => string;
-    description: (nom: string, quartier: string, ville: string, teste: boolean) => string;
+    description: (g: Glacier) => string;
     bacs: (n: number) => string;
     obtenu: string;
     nonObtenu: string;
@@ -189,11 +287,8 @@ const fr: Dict = {
     dateInconnue: 'Date de visite à renseigner. Les infos sont à confirmer sur place.',
     pasEncoreTeste: 'Ce glacier n’est pas encore testé. Les jumeaux y passeront bientôt.',
     sur5: (n) => `${n.toString().replace('.', ',')} boules sur 5`,
-    description: (nom, quartier, ville, teste) =>
-      teste
-        ? `${nom}, glacier à ${lieuLisible(ville, quartier)} : notre note sur le goût, la taille des boules, le prix d’une boule, les parfums goûtés et le topping qu’on a adoré.`
-        : `${nom}, glacier à ${lieuLisible(ville, quartier)} : pas encore goûté par les jumeaux. Adresse, horaires et place sur la carte du guide.`,
-    bacs: (n) => `${n} parfums en vitrine`,
+    description: (g) => descriptionFiche(g, 'fr'),
+    bacs: (n) => `${n} parfums proposés`,
     obtenu: 'Obtenu : ',
     nonObtenu: 'Non obtenu : ',
   },
@@ -304,11 +399,8 @@ const en: Dict = {
     dateInconnue: 'Visit date still to be recorded. Please confirm the details on site.',
     pasEncoreTeste: 'This shop has not been tasted yet. The twins will drop by soon.',
     sur5: (n) => `${n} scoops out of 5`,
-    description: (nom, quartier, ville, teste) =>
-      teste
-        ? `${nom}, ice cream shop in ${lieuLisible(ville, quartier)}: our taste rating, scoop size, price per scoop, the flavours we tried and the topping we loved.`
-        : `${nom}, ice cream shop in ${lieuLisible(ville, quartier)}: not tasted yet by the twins. Address, opening hours and its place on the guide's map.`,
-    bacs: (n) => `${n} flavours on the counter`,
+    description: (g) => descriptionFiche(g, 'en'),
+    bacs: (n) => `${n} flavours on offer`,
     obtenu: 'Earned: ',
     nonObtenu: 'Not earned: ',
   },

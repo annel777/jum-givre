@@ -3,11 +3,11 @@
   "name": "NIVA Gelato Italiano",
   "since": null,
   "note": {
-    "fr": "",
-    "en": ""
+    "fr": "Le prix dépend de la taille, pas du nombre de boules : de 4,50 € le petit, un parfum, à 13,50 € le maxi, cinq parfums. Pot et cornet au même prix. La carte d’hiver annonce 18 crèmes et 9 sorbets, et les parfums du jour sont affichés à l’intérieur.",
+    "en": "The price depends on the size, not the number of scoops: from €4.50 for a small with one flavour to €13.50 for a maxi with five. Cup and cone cost the same. The winter menu lists 18 creams and 9 sorbets, and the day’s flavours are posted inside."
   },
-  "status": "a-tester",
-  "visitDate": null,
+  "status": "teste",
+  "visitDate": "2026-12",
   "area": {
     "fr": "Rue Félix Faure",
     "en": "Rue Félix Faure"
@@ -15,18 +15,37 @@
   "taste": null,
   "size": null,
   "priceLevel": null,
-  "price": null,
+  "price": 4.5,
   "priceUnit": null,
-  "welcome": null,
-  "bonus": [],
-  "flavourCount": null,
+  "welcome": "bof",
+  "bonus": [
+    "choix",
+    "originaux"
+  ],
+  "flavourCount": 27,
   "flavours": {
-    "fr": [],
-    "en": []
+    "fr": [
+      "Gianduia"
+    ],
+    "en": [
+      "Gianduia"
+    ]
   },
   "liked": {
-    "fr": [],
-    "en": []
+    "fr": [
+      "Un goût intense",
+      "Les portions sont généreuses",
+      "La glace est dense, ça cale",
+      "De vraies noisettes entières dans le gianduia",
+      "C’était ouvert en hiver"
+    ],
+    "en": [
+      "An intense flavour",
+      "Generous portions",
+      "The gelato is dense, it really fills you up",
+      "Real whole hazelnuts in the gianduia",
+      "It was open in winter"
+    ]
   },
   "disliked": {
     "fr": [],

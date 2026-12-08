@@ -102,7 +102,7 @@ export function FicheGlacier({
 
       {teste && g.taste !== null && (
         <section className="fiche-section">
-          <h3>{d.fiche.notreNote}</h3>
+          <h2>{d.fiche.notreNote}</h2>
           <div className="ligne">
             <span className="ligne-nom">{d.fiche.gout}</span>
             <Boules note={g.taste} locale={locale} />
@@ -115,7 +115,7 @@ export function FicheGlacier({
 
       {teste && (
         <section className="fiche-section">
-          <h3>{d.fiche.coupDoeil}</h3>
+          <h2>{d.fiche.coupDoeil}</h2>
           {g.size && (
             <div className="ligne">
               <span className="ligne-nom">
@@ -143,12 +143,12 @@ export function FicheGlacier({
 
       {teste && (
         <section className="fiche-section">
-          <h3>
+          <h2>
             {d.fiche.bonusTitre}{' '}
             <span className="compteur">
               {g.bonus.length} / {BONUS_KEYS.length}
             </span>
-          </h3>
+          </h2>
           <ul className="bonus">
             {BONUS_KEYS.map((key) => {
               const gagne = g.bonus.includes(key);
@@ -168,7 +168,7 @@ export function FicheGlacier({
 
       {g.flavours[locale].length > 0 && (
         <section className="fiche-section">
-          <h3>{d.fiche.parfums}</h3>
+          <h2>{d.fiche.parfums}</h2>
           <ul className="pastilles">
             {g.flavours[locale].map((parfum) => (
               <li key={parfum} className="pastille">
@@ -181,7 +181,7 @@ export function FicheGlacier({
 
       {g.liked[locale].length > 0 && (
         <section className="fiche-section">
-          <h3>{d.fiche.aime}</h3>
+          <h2>{d.fiche.aime}</h2>
           <ul className="liste-avis">
             {g.liked[locale].map((item) => (
               <li key={item}>
@@ -197,7 +197,7 @@ export function FicheGlacier({
 
       {g.disliked[locale].length > 0 && (
         <section className="fiche-section">
-          <h3>{d.fiche.pasAime}</h3>
+          <h2>{d.fiche.pasAime}</h2>
           <ul className="liste-avis">
             {g.disliked[locale].map((item) => (
               <li key={item}>
@@ -214,7 +214,7 @@ export function FicheGlacier({
       {g.topping[locale] && (
         <section className="fiche-section">
           <div className="coup-de-coeur">
-            <h3>{d.fiche.topping}</h3>
+            <h2>{d.fiche.topping}</h2>
             <p>{g.topping[locale]}</p>
           </div>
         </section>
@@ -222,7 +222,7 @@ export function FicheGlacier({
 
       {g.twins.length > 0 && (
         <section className="fiche-section">
-          <h3>{d.fiche.avisJumeaux}</h3>
+          <h2>{d.fiche.avisJumeaux}</h2>
           <div className="avis">
             {g.twins.map((jumeau) => (
               <div className="bulle" key={jumeau.nick}>
@@ -235,7 +235,7 @@ export function FicheGlacier({
       )}
 
       <section className="fiche-section">
-        <h3>{d.fiche.infos}</h3>
+        <h2>{d.fiche.infos}</h2>
         <ul className="infos">
           <li>
             <span className="ico">
