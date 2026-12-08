@@ -17,7 +17,7 @@
   "priceLevel": null,
   "price": 4.5,
   "priceUnit": null,
-  "welcome": null,
+  "welcome": "bof",
   "bonus": [
     "choix",
     "originaux"
@@ -33,12 +33,14 @@
   },
   "liked": {
     "fr": [
+      "Un goût intense",
       "Les portions sont généreuses",
       "La glace est dense, ça cale",
       "De vraies noisettes entières dans le gianduia",
       "C’était ouvert en hiver"
     ],
     "en": [
+      "An intense flavour",
       "Generous portions",
       "The gelato is dense, it really fills you up",
       "Real whole hazelnuts in the gianduia",
