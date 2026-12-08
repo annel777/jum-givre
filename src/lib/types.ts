@@ -57,7 +57,12 @@ export type Glacier = {
   priceUnit: Unite | null;
   welcome: Welcome | null;
   bonus: BonusKey[];
-  /** Le nombre de bacs en vitrine. Une mesure de la variété, qui se compte sans goûter. */
+  /**
+   * Le nombre de parfums proposés. Une mesure de la variété, qui se relève sans
+   * goûter : en comptant les bacs de la vitrine, ou en lisant le compte que
+   * l'enseigne affiche elle-même. La fiche dit d'où vient le chiffre quand ce
+   * n'est pas un comptage — c'est le rôle de `note`.
+   */
   flavourCount: number | null;
   flavours: BilingueListe;
   liked: BilingueListe;

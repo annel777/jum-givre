@@ -99,7 +99,7 @@ export function validerFiche(brut: unknown): { fiche: Glacier } | { erreurs: str
   if (bacs !== null && bacs !== undefined && bacs !== '') {
     const n = Number(bacs);
     if (!Number.isInteger(n) || n < 1 || n > 500) {
-      erreurs.push('flavourCount : un nombre entier de bacs, entre 1 et 500');
+      erreurs.push('flavourCount : un nombre entier de parfums, entre 1 et 500');
     } else {
       flavourCount = n;
     }

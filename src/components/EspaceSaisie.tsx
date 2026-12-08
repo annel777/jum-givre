@@ -283,7 +283,7 @@ export function EspaceSaisie() {
         <option value="geante">{d.echelles.size.geante}</option>
       </select>
 
-      <label htmlFor="flavourCount">Parfums en vitrine, en comptant les bacs</label>
+      <label htmlFor="flavourCount">Parfums proposés (bacs comptés, ou carte de l’enseigne)</label>
       <input
         id="flavourCount"
         type="number"

@@ -193,7 +193,7 @@ const fr: Dict = {
       teste
         ? `${nom}, glacier à ${lieuLisible(ville, quartier)} : notre note sur le goût, la taille des boules, le prix d’une boule, les parfums goûtés et le topping qu’on a adoré.`
         : `${nom}, glacier à ${lieuLisible(ville, quartier)} : pas encore goûté par les jumeaux. Adresse, horaires et place sur la carte du guide.`,
-    bacs: (n) => `${n} parfums en vitrine`,
+    bacs: (n) => `${n} parfums proposés`,
     obtenu: 'Obtenu : ',
     nonObtenu: 'Non obtenu : ',
   },
@@ -308,7 +308,7 @@ const en: Dict = {
       teste
         ? `${nom}, ice cream shop in ${lieuLisible(ville, quartier)}: our taste rating, scoop size, price per scoop, the flavours we tried and the topping we loved.`
         : `${nom}, ice cream shop in ${lieuLisible(ville, quartier)}: not tasted yet by the twins. Address, opening hours and its place on the guide's map.`,
-    bacs: (n) => `${n} flavours on the counter`,
+    bacs: (n) => `${n} flavours on offer`,
     obtenu: 'Earned: ',
     nonObtenu: 'Not earned: ',
   },
